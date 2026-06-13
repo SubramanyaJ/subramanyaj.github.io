@@ -1,0 +1,32 @@
+@font-face {
+		font-family: 'Neosevka';
+		src: url('./assets/Neosevka.woff2') format('woff2');
+		font-weight: normal;
+		font-style: normal;
+		font-display: swap;
+}
+
+body {
+		font-family: "Neosevka", monospace;
+		background-color: #181818;
+		color: #FCFCFC;
+		margin: 0;
+		padding: 1% 10%;
+		font-size: 1.18rem;
+}
+
+h1, h2, h3
+h4, h5, h6 {
+		font-weight: normal;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: #A0A0A0;
+}
+
+a {
+	color: #FF6700;
+}
+
+li {
+  margin: 7px 0;
+}
