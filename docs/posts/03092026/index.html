@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-09-03 Thu 21:55 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emacs setup slowrun</title>
+<meta name="author" content="Subramanya J" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" type="text/css" href="/assets/styles.css">
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Emacs setup slowrun</h1>
+<p>
+I love to keep my computer organized.
+</p>
+
+<p>
+The myriad urgencies of life, however, force me to end up with cluttered configurations.
+This issue is amplified on Windows due to my lack of experience with the operating system, as well as its own disobedient tendencies.
+Since the final year of college doesn't ask for much to be done, I was left to my own devices (quite literally), and decided to purge all the software I use and reorganize from scratch.
+</p>
+
+<p>
+After dealing with a bloated Arch Linux WSL by replacing it with a Debian WSL, reaffirming Debian supremacy, I turned my attention to Emacs.
+Years of using resource constrained laptops had pushed me away from the standard VS Code, to the point that to this day, I am rancorous at the thought of using Eclipse, Android Studio or any of the "AI"-powered IDEs.
+The vi text editor was annoying at first, but I quickly became accustomed to it.
+I stuck to it for almost 2 years, and kept getting better at using it.
+The lack of easy filesystem navigation, however, had me peeved.
+Configurations felt like they were held together with tape.
+Watching <a href="https://www.twitch.tv/tsoding">Tsoding</a> and <a href="https://www.twitch.tv/j_blow">Jonathan Blow</a> use Dired on stream convinced me to try Emacs for once, and it has stuck with me ever since.
+</p>
+
+<p>
+Although I avoided manual configuration as much as I could, I had borked my configuration by trying out a zillion colorschemes, and installed a lot of packages I never used more than once.
+So, I wiped the program directory and headed to the Emacs home page.
+</p>
+
+<p>
+The downloads page for Windows on the <a href="https://ftp.gnu.org/gnu/emacs/windows/emacs-31/">FTP server</a> looked like this: 
+</p>
+
+
+<div id="org514bd98" class="figure">
+<p><img src="emacs/download.png" alt="download.png" />
+</p>
+</div>
+
+<p>
+First off, I was on Emacs 30 before this, so I realized that I had not updated my editor for well over a year.
+Which also begs the question: Why do "IDEs" like Antigravity keep on updating every week?
+Is it because they are Electron applications that need to constantly waste time on updates to prevent getting RCE'd?
+</p>
+
+<p>
+In any case, this time I decided to download the ZIP file instead of the installer.
+This is a preference I have developed thanks to my time with *nix based systems.
+The extracted directory came out to be 800 MB, which is the same ballpark as VS Code.
+</p>
+
+
+<div id="orgfabe1ac" class="figure">
+<p><img src="emacs/extracted-layout.png" alt="extracted-layout.png" />
+</p>
+</div>
+
+<p>
+The difference is that VS Code takes around 1 GB on startup, while Emacs is using 50 MB right now when I am using it to write this article with org-mode.
+And so, I updated the PATH with this bin directory, pinned bin/runemacs to the taskbar, and started up the editor, to be greeted with this:
+</p>
+
+
+<div id="org40dbf1e" class="figure">
+<p><img src="emacs/base-emacs.png" alt="base-emacs.png" />
+</p>
+</div>
+
+<p>
+Quite the unappetizing splash screen, to say the least.
+Before I started changing these settings, I moved .emacs.d from %APPDATA% to the directory I just unzipped.
+Then, to keep Emacs happy, I made a symlink from %APPDATA%/.emacs.d to the actual .emacs.d directory with:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-nil"><code>mklink /D "%APPDATA%\.emacs.d" "Q:\opt\emacs-31.1\.emacs.d"
+</code></pre>
+</div>
+
+<p>
+This method can be used on the many installers for Windows applications that are designed to disregard the user's preferences for the installation directory.
+</p>
+
+<p>
+With that, I began cleaning the layout, by editing init.el:
+</p>
+
+
+<div id="orgb9c893d" class="figure">
+<p><img src="emacs/first-steps.png" alt="first-steps.png" />
+</p>
+</div>
+
+<p>
+This gets rid of all the unnecessary bars, as well as the annoying bell sound on each "error".
+The neat part is, there is no need to restart the editor.
+Since the editor itself can be thought of as an Elisp interpreter, a simple [ M-x eval-buffer ] can be used to apply the changes immediately, as shown.
+</p>
+
+<p>
+With the light theme singeing my eyes, I first thought of changing the theme to something good. But for that, I needed to set up MELPA (inbuilt themes are not fun):
+</p>
+
+
+<div id="org47cc1b3" class="figure">
+<p><img src="emacs/configuring-melpa.png" alt="configuring-melpa.png" />
+</p>
+</div>
+
+<p>
+Then, after a [ M-x package-refresh-contents ], I headed to <a href="https://emacsthemes.com/themes/">emacsthemes.com</a> to find a suitable theme. There are a few things I look for in a theme:
+</p>
+<ul class="org-ul">
+<li>Should be a dark theme, with an almost black/grey background.</li>
+<li>Should not be a part of a family of themes, since that downloads all the themes in the family.</li>
+<li>The color for the selected region must be easy on the eyes.</li>
+<li>Should have good colors for syntax.</li>
+<li>Mode line should not be too bright.</li>
+</ul>
+<p>
+With these in mind, I settled for the sourcerer theme:
+</p>
+
+
+<div id="orgc7f43f6" class="figure">
+<p><img src="emacs/sourcerer.png" alt="sourcerer.png" />
+</p>
+</div>
+
+<p>
+At this point, the splash screen with the big logo was still shown on startup.
+I replaced it with a dired buffer at e:\.
+The catch with dired is that it opens a new buffer for each directory I open instead of reusing the current one, so I had to set it to kill the current dired buffer when opening a new buffer, effectively giving the feeling that the same buffer is being reused (I could definitely have put that better).
+(I realized this when I was working with Java projects with deeply nested directories, which left a dozen useless dired buffers open).
+And then, after asking Emacs to always open in fullscreen mode, I ended up with this:
+</p>
+
+
+<div id="org2e3e3fd" class="figure">
+<p><img src="emacs/dired-splash.png" alt="dired-splash.png" />
+</p>
+</div>
+
+<p>
+The next trifles that needed setting up:
+</p>
+<ul class="org-ul">
+<li>Set the font and font size to Iosevka Term 18. I was torn between Fira Code and Iosevka, but since Fira Code is being used in my terminal, the sleeker Iosevka does better here. Plus I'd rather look at the latter when I have to for long hours.</li>
+<li>For all practical purposes, dired mimics the output of the ls command, so I set dired-listing-switches to '-lah' rather than the default '-al' for better readability. See <a href="https://youtu.be/DMbrNhx2zWQ">The Annoying Usefulness of Emacs.</a></li>
+<li>Relative line numbers for better navigation. Funnily enough, I never understood the need for the confusing relative line numbers when I was using vi, until I realised I can jump with j/k.</li>
+<li>Set M-c to the compile command. (I had totally forgotten that this is non-standard. Probably overwrites something else which was set to M-c).</li>
+<li>Set a custom compile command: mingw32-make.</li>
+<li>Use tabs as indentation and remove the default text in the scratch buffer.</li>
+</ul>
+
+
+<div id="org9fe93c8" class="figure">
+<p><img src="emacs/linenumbers-workable.png" alt="linenumbers-workable.png" />
+</p>
+</div>
+
+<p>
+At this point, most of the visual state I was used to was back.
+All that was left to restore was the functionality.
+When I first started using Emacs, I immediately added the packages that I am going to describe ahead.
+Hence, the "normal" Emacs experience comes with these for me, and I shall describe them in short.
+</p>
+
+<p>
+Switching buffers, or opening files does not come with a good built-in autocomplete, and requires the user to either remember the names of all the open buffers, or open the buffer list to see which buffers are open, as shown:
+</p>
+
+
+<div id="org0efa366" class="figure">
+<p><img src="emacs/need-for-consult.png" alt="need-for-consult.png" />
+</p>
+</div>
+
+<p>
+The <a href="https://github.com/minad/consult">consult</a> package helps with this by making TAB augment the minibuffer completion of available autocomplete options as shown, although these options cannot be navigated through with arrow keys. 
+</p>
+
+
+<div id="org1917b95" class="figure">
+<p><img src="emacs/consult-in-action.png" alt="consult-in-action.png" />
+</p>
+</div>
+
+
+<div id="org4d1ea3f" class="figure">
+<p><img src="emacs/need-for-vertico.png" alt="need-for-vertico.png" />
+</p>
+</div>
+
+<p>
+The navigability issue is solved by the <a href="https://github.com/minad/vertico">vertico</a> package, which also conveniently arranges the options in a vertical manner.
+</p>
+
+
+<div id="orgec7508c" class="figure">
+<p><img src="emacs/vertico-in-action.png" alt="vertico-in-action.png" />
+</p>
+</div>
+
+<p>
+To augment these, I use <a href="https://github.com/minad/marginalia">marginalia</a> for buffer descriptions, and <a href="https://github.com/oantolin/orderless">orderless</a> for flexible matching.
+</p>
+
+
+<div id="org78fa5ef" class="figure">
+<p><img src="emacs/vertico-with-marginalia.png" alt="vertico-with-marginalia.png" />
+</p>
+</div>
+
+
+<div id="org7c2ba9e" class="figure">
+<p><img src="emacs/marginalia-general.png" alt="marginalia-general.png" />
+</p>
+</div>
+
+<p>
+Since I was a vi user, I prefer committing blasphemy and using <a href="https://github.com/emacs-evil/evil">evil</a>-mode with Emacs to finish the setup:
+</p>
+
+
+<div id="orgf07cee9" class="figure">
+<p><img src="emacs/addons.png" alt="addons.png" />
+</p>
+</div>
+
+<p>
+I debated the use of evil-mode, but in the end decided that being a puritan amounts to nothing, and the learned shortcuts are better utilized with this major mode.
+</p>
+
+<p>
+And with that, the editor looks like this:
+</p>
+
+
+<div id="orgdbf5afc" class="figure">
+<p><img src="emacs/final-look.png" alt="final-look.png" />
+</p>
+</div>
+
+<p>
+Quaint. Sometimes I do feel like I am falling behind the curve, with no "AI" integrations.
+There seems to be a new model, a new integration, a new gimmick every week in that field.
+Forget that, I do not even have autocomplete set up.
+I am not sure whether I need it or not.
+But maybe, it is for the better.
+In times where we do not know what direction we are headed in, it is nice to have my own brain do some thinking for me and my own feet on the ground.
+For someone who likes to look at programming as an art for fun, I'm content with this editor from the 80s.
+</p>
+
+<p>
+P.S. High time I learnt how to use magit and multiple cursors.
+</p>
+
+<p>
+Here is the full init.el:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-elisp"><code>(menu-bar-mode -1)
+(tool-bar-mode -1)
+(scroll-bar-mode -1)
+(setq initial-scratch-message nil)
+
+(require 'package)
+(setq package-archives
+      '(("gnu" . "https://elpa.gnu.org/packages/")
+        ("melpa" . "https://melpa.org/packages/")))
+(package-initialize)
+
+(setq initial-buffer-choice "E:/")
+(setq dired-listing-switches "-lah")
+(setq dired-kill-when-opening-new-dired-buffer t)
+(fset 'yes-or-no-p 'y-or-n-p)
+
+(set-frame-font "Iosevka Term 18")
+(global-visual-line-mode 1)
+(setq ring-bell-function 'ignore)
+(setq display-line-numbers-type 'relative)
+(global-display-line-numbers-mode 1)
+(add-to-list 'default-frame-alist '(fullscreen . fullboth))
+
+(add-to-list 'warning-suppress-log-types '(files missing-lexbind-cookie))
+(setq make-backup-files nil
+      auto-save-default nil
+      create-lockfiles nil)
+
+(global-set-key (kbd "M-c") #'compile)
+(setq compile-command "mingw32-make")
+
+(setq-default indent-tabs-mode t
+              tab-width 4)
+
+(require 'consult)
+(global-set-key (kbd "C-x b") #'consult-buffer)
+
+(require 'vertico)
+(vertico-mode 1)
+
+(require 'marginalia)
+(marginalia-mode 1)
+
+(require 'orderless)
+(setq completion-styles '(orderless basic)
+      completion-category-defaults nil
+      completion-category-overrides
+      '((file (styles partial-completion))))
+
+(require 'evil)
+(evil-mode 1)
+</code></pre>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: Subramanya J</p>
+<p class="email">Email: <a href="mailto:subramanyajaradhya [at] gmail [dot] com">subramanyajaradhya [at] gmail [dot] com</a></p>
+<p class="date">Created: 2026-09-03 Thu 21:55</p>
+<p class="creator">GNU Emacs 31.1 with Org mode 9.8.7</p>
+</div>
+</body>
+</html>

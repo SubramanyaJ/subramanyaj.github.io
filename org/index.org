@@ -1,0 +1,20 @@
+#+TITLE: Subramanya J
+#+OPTIONS: toc:nil num:nil
+
+* About
+
+I'm a fourth-year computer science engineering student and a recreational programmer.
+
+I'm mainly interested in low-level programming, networks, and linux-based systems.
+
+* Links
+- [[./posts][Posts]]
+- [[https://subramanyaj.github.io/portfolio][Portfolio]]
+- [[https://github.com/SubramanyaJ/dotfiles][Dotfiles]]
+
+* Contact
+
+Any accounts not listed here are not used by me officially:
+- [[https://github.com/SubramanyaJ][Github]]
+- [[https://www.linkedin.com/in/subramanya-j][LinkedIn]]
+- [[mailto:subramanyajaradhya@gmail.com][Mail]]
